@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Green Bean Brews | Sustainable Coffee</title>
+
+<script src="https://cdn.tailwindcss.com"></script>
+
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+
+<script>
+tailwind.config = {
+theme: {
+extend: {
+fontFamily: {
+sans: ['DM Sans', 'sans-serif'],
+display: ['Playfair Display', 'serif'],
+},
+colors: {
+'eco-green': '#2D5A3D',
+'eco-light': '#E8F5E9',
+},
+}
+}
+}
+</script>
+
+<style>
+body {
+background: linear-gradient(to bottom, #f8fafc, #e8f5e9);
+}
+
+.glass {
+background: rgba(255,255,255,0.7);
+backdrop-filter: blur(10px);
+}
+
+.card {
+transition: 0.3s;
+}
+.card:hover {
+transform: translateY(-8px) scale(1.02);
+}
+
+.btn {
+transition: 0.3s;
+}
+.btn:hover {
+transform: scale(1.05);
+}
+</style>
+
+</head>
+
+<body class="font-sans text-gray-800">
+
+<!-- NAVBAR -->
+<nav class="fixed w-full z-50 glass shadow">
+<div class="max-w-7xl mx-auto px-4 flex justify-between items-center h-20">
+
+<div class="flex items-center space-x-2">
+<div class="w-10 h-10 bg-eco-green text-white flex items-center justify-center rounded-full text-sm shadow">
+🌿☕
+</div>
+<div>
+<h1 class="text-xl font-bold text-eco-green leading-none">Green Bean</h1>
+<p class="text-xs text-gray-500 -mt-1">Brews</p>
+</div>
+</div>
+
+<div class="hidden md:flex space-x-6 font-medium">
+<a href="#about" class="hover:text-eco-green">About</a>
+<a href="#menu" class="hover:text-eco-green">Menu</a>
+<a href="#order" class="hover:text-eco-green">Order</a>
+<a href="#contact" class="hover:text-eco-green">Contact</a>
+</div>
+
+</div>
+</nav>
+
+<!-- HERO -->
+<section class="min-h-screen flex items-center justify-center text-center px-6">
+<div>
+<h1 class="text-5xl md:text-6xl font-display text-eco-green">
+Sip Sustainably ☕
+</h1>
+<p class="mt-4 text-gray-600 text-lg">
+Eco-friendly coffee experience made for you
+</p>
+
+<a href="#menu"
+class="btn mt-6 inline-block px-8 py-3 bg-eco-green text-white rounded-full shadow-lg">
+Explore Menu
+</a>
+</div>
+</section>
+
+<!-- ABOUT -->
+<section id="about" class="py-20 text-center">
+<h2 class="text-3xl font-bold">Our Story</h2>
+<p class="mt-4 max-w-xl mx-auto text-gray-600">
+We serve high-quality coffee while protecting the environment and supporting local farmers.
+</p>
+</section>
+
+<!-- MENU -->
+<section id="menu" class="py-20 bg-white text-center">
+<h2 class="text-3xl font-bold">Our Products</h2>
+
+<div class="grid md:grid-cols-3 gap-8 mt-10 px-6">
+
+<div class="card bg-stone-100 rounded-xl overflow-hidden shadow">
+<img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRbRoL7EpuTg2xmu-dV9-alYMnk2GIT-J2XgQ&s"
+class="w-full h-48 object-cover">
+<div class="p-5">
+<h3 class="font-bold text-lg">Cold Brew</h3>
+<p class="text-sm text-gray-600 mt-2">Smooth & strong</p>
+<p class="text-eco-green font-bold mt-2">₱120</p>
+</div>
+</div>
+
+<div class="card bg-stone-100 rounded-xl overflow-hidden shadow">
+<img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRmGNFzRCAJ_H-5vQHE46fuzVhs8dz4okrleQ&s"
+class="w-full h-48 object-cover">
+<div class="p-5">
+<h3 class="font-bold text-lg">Oat Latte</h3>
+<p class="text-sm text-gray-600 mt-2">Creamy plant-based</p>
+<p class="text-eco-green font-bold mt-2">₱150</p>
+</div>
+</div>
+
+<div class="card bg-stone-100 rounded-xl overflow-hidden shadow">
+<img src="https://www.acozykitchen.com/wp-content/uploads/2017/04/IcedMatchaLatte-1.jpg"
+class="w-full h-48 object-cover">
+<div class="p-5">
+<h3 class="font-bold text-lg">Matcha Latte</h3>
+<p class="text-sm text-gray-600 mt-2">Fresh & relaxing</p>
+<p class="text-eco-green font-bold mt-2">₱140</p>
+</div>
+</div>
+
+</div>
+</section>
+
+<!-- ORDER -->
+<section id="order" class="py-20 text-center">
+<h2 class="text-3xl font-bold">Order Now</h2>
+
+<div class="max-w-xl mx-auto mt-10 glass p-8 rounded-xl shadow-lg">
+
+<form id="orderForm">
+
+<input type="text" id="name" placeholder="Your Name" required
+class="w-full p-3 mb-4 rounded-lg border">
+
+<select id="product" class="w-full p-3 mb-4 rounded-lg border">
+<option value="120">Cold Brew - ₱120</option>
+<option value="150">Oat Latte - ₱150</option>
+<option value="140">Matcha Latte - ₱140</option>
+</select>
+
+<input type="number" id="quantity" min="1" value="1"
+class="w-full p-3 mb-4 rounded-lg border">
+
+<p class="font-bold mb-4 text-lg">Total: ₱<span id="total">120</span></p>
+
+<button type="submit"
+class="btn bg-eco-green text-white px-6 py-3 rounded-lg shadow">
+Place Order
+</button>
+
+</form>
+
+</div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="py-20 text-center">
+<h2 class="text-3xl font-bold">Contact Us</h2>
+<p class="mt-4 text-eco-green">hello@greenbeanbrews.com</p>
+</section>
+
+<!-- PRIVACY -->
+<section class="py-10 text-center bg-white">
+<p class="text-gray-600 text-sm max-w-xl mx-auto">
+We respect your privacy. Your data will only be used for communication and improving our service.
+</p>
+</section>
+
+<!-- TERMS -->
+<section class="py-10 text-center">
+<p class="text-gray-600 text-sm max-w-xl mx-auto">
+By using this website, you agree to our terms. This project is for educational purposes only.
+</p>
+</section>
+
+<!-- FOOTER -->
+<footer class="bg-gray-900 text-white py-10 text-center">
+<p>© 2024 Green Bean Brews</p>
+</footer>
+
+<script>
+const product = document.getElementById("product");
+const quantity = document.getElementById("quantity");
+const total = document.getElementById("total");
+
+function updateTotal(){
+let price = parseInt(product.value);
+let qty = parseInt(quantity.value) || 1;
+total.textContent = price * qty;
+}
+
+product.addEventListener("change", updateTotal);
+quantity.addEventListener("input", updateTotal);
+
+document.getElementById("orderForm").addEventListener("submit", function(e){
+e.preventDefault();
+let name = document.getElementById("name").value;
+alert("Thank you, " + name + "! Your order has been placed.");
+});
+</script>
+
+</body>
+</html>
